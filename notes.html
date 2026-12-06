@@ -1,230 +1,241 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>注意事项 · 海畔</title>
-<meta name="description" content="海畔课表 APP 使用须知：非官方声明、账号与设备、数据与隐私、公网通道、使用边界、下载安全与反馈方式。">
-<link rel="icon" type="image/png" href="assets/app-icon.png">
-<link rel="apple-touch-icon" href="assets/app-icon.png">
-<link rel="stylesheet" href="assets/pages.css?v=4201">
+<title>使用须知 · 海畔</title>
+<meta name="description" content="海畔使用须知：项目说明、账号与设备、数据与隐私、公网通道、使用边界、下载与更新、免责声明与联系方式。">
+<meta name="theme-color" content="#efeff2">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
 <script>
+(function () {
+  document.documentElement.classList.add("js");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("page-enter");
+  }
   try {
-    var t = localStorage.getItem('hp-theme');
-    if (t) document.documentElement.dataset.theme = t;
-    else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+    var t = localStorage.getItem("hp-theme");
+    if (t !== "dark" && t !== "light") {
+      t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#141417" : "#efeff2");
   } catch (e) {}
-  document.documentElement.classList.add('js');
+})();
 </script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+<a class="skip" href="#main">跳到主要内容</a>
 
-<header class="site-head" id="hdr">
-  <div class="nav">
-    <a class="brand" href="index.html"><img class="logo" src="assets/app-icon.png" alt=""><b>海畔</b></a>
-    <nav class="links" aria-label="主导航">
-      <a href="docs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>使用文档</a>
-      <a href="notes.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 20h18.4Z"/><path d="M12 9v4M12 17h.01"/></svg>注意事项</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark-ink" src="assets/mark-ink.png" alt="">
+      <img class="mark-white" src="assets/mark-white.png" alt="">
+      <span>海畔</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="docs.html">文档</a>
+      <a href="notes.html" aria-current="page">须知</a>
+      <a href="changelog.html">版本</a>
     </nav>
-    <div class="tools">
-      <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
-        <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <a class="icon" href="https://github.com/QingYu327/HaiPan" target="_blank" rel="noopener" aria-label="GitHub 仓库">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+    <div class="nav-actions">
+      <a class="icon-btn gh-btn" data-repo href="https://github.com/QingYu327/HaiPan" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
       </a>
-      <button class="icon" id="themeBtn" aria-label="切换明暗模式" title="切换明暗模式">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg>
+      <button class="icon-btn theme-btn" type="button" aria-label="切换深浅色">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <nav class="m-nav" aria-label="移动端导航">
-    <a href="docs.html"><span>使用文档</span><small aria-hidden="true">GUIDE</small></a>
-    <a href="notes.html" aria-current="page"><span>注意事项</span><small aria-hidden="true">NOTICE</small></a>
-    <a href="index.html#download"><span>下载</span><small aria-hidden="true">DOWNLOAD</small></a>
+<div class="m-menu" id="mmenu">
+  <nav aria-label="移动导航">
+    <a href="docs.html">使用文档</a>
+    <a href="notes.html">使用须知</a>
+    <a href="changelog.html">版本记录</a>
+    <a class="m-dl" data-dl href="https://github.com/QingYu327/HaiPan/releases/latest/download/haipan-app-release.apk">下载 Android 安装包</a>
   </nav>
-  <div class="m-foot">
-    <span>海畔 · 课表 APP</span>
-    <a href="https://github.com/QingYu327/HaiPan" target="_blank" rel="noopener">GitHub</a>
-  </div>
+  <div class="m-foot"><span>海畔 · HaiPan</span></div>
 </div>
 
 <main id="main">
-  <section class="doc-hero">
-    <div class="wrap reveal">
-      <div class="crumbs"><a href="index.html">海畔</a><span>/</span><span>注意事项</span></div>
-      <span class="kicker">NOTICE</span>
-      <h1>使用须知</h1>
-      <p class="lead">海畔是非官方开源项目。开始使用前，请先了解账号、数据、公网通道与分发方面的规则；这些约定同样适用于后续版本。</p>
-      <div class="chips"><span>非官方</span><span>开源</span><span>个人学习用途</span></div>
-    </div>
-  </section>
 
-  <div class="shell">
-    <aside class="toc" aria-label="注意事项目录">
-      <div class="toc-title">目录</div>
-      <a href="#unofficial" class="active">01 非官方声明</a>
-      <a href="#account">02 账号与设备</a>
-      <a href="#privacy">03 数据与隐私</a>
-      <a href="#network">04 公网通道</a>
-      <a href="#boundaries">05 使用边界</a>
-      <a href="#download">06 下载与更新</a>
-      <a href="#disclaimer">07 免责声明</a>
-      <a href="#contact">08 反馈与联系</a>
-    </aside>
-
-    <article class="doc">
-      <section class="doc-section" id="unofficial">
-        <div class="sec-k">01</div>
-        <h2>非官方声明</h2>
-        <p>海畔是个人开发并开源的课表工具，不代表学校发布通知或解释教务政策。</p>
-        <p>应用展示的课表、成绩、考试与空教室数据，均来自你本人登录学校教务系统后可见的内容。数据所有权归学校及原作者，海畔只做本地整理与展示，不改变教务系统的原始记录。</p>
-        <p>教务系统改版、接口调整或学校政策变化，都可能导致部分功能暂时不可用。这类情况属于第三方系统变更带来的正常风险，应用会尽量适配，但不承诺始终可用。</p>
-        <div class="callout warn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v10"/><circle cx="12" cy="19" r="1"/></svg>
-          <div><b>以教务系统为准</b><br>课表调整、考试变更、成绩复核等事项，请以学校教务系统和学院通知为准。应用展示结果仅供参考。</div>
-        </div>
-      </section>
-
-      <section class="doc-section" id="account">
-        <div class="sec-k">02</div>
-        <h2>账号与设备</h2>
-        <h3>一人一号，默认绑定设备</h3>
-        <p>首次登录会把学号与当前设备的密钥绑定，用于减少学号被他人冒用的情况。私钥由 Android Keystore 生成并保存在本机，服务端只登记公钥。正常换机后重新登录可以自动换绑，旧设备会话随即失效。</p>
-        <p>管理员可以关闭自动换绑。关闭后，换机需要先在旧设备退出登录，或联系管理员重置设备绑定。清除应用数据也会销毁本机密钥，需要重新完成绑定。</p>
-        <h3>不要共享账号</h3>
-        <p>海畔不会向你索取密码、验证码或远程协助。任何人以「帮你开通公网通道」「帮你修复登录」为由索要这些信息，都应直接拒绝。转借账号可能导致设备冲突、会话失效，甚至被移出准入名单。</p>
-        <h3>公共设备记得退出</h3>
-        <p>在他人手机或公共设备上登录后，请从「我的 → 退出登录」退出，并清除本地缓存，避免课表、学籍与成绩信息留在设备上。</p>
-        <h3>自动登录的取舍</h3>
-        <p>「设置 → 账号与安全 → 自动登录」默认关闭。开启并手动登录一次后，学号与密码会使用 Android Keystore 加密保存在本机，只用于教务会话失效时自动续登，不会上传服务器；代价是密码会长期留在设备上。</p>
-        <p><strong class="critical">共用设备、手机可能借给他人，或设备已 Root 时，不建议开启自动登录。</strong>它不能绕过学校验证：<strong class="critical">遇到验证码、短信或企业微信多因子认证时，仍需手动完成登录。</strong></p>
-        <p><strong class="critical">关闭开关、卸载应用或清除应用数据会删除本机保存的凭据</strong>；主动退出登录后不会自动登录。若怀疑设备安全，请先关闭开关并退出登录。</p>
-      </section>
-
-      <section class="doc-section" id="privacy">
-        <div class="sec-k">03</div>
-        <h2>数据与隐私</h2>
-        <p>海畔不保存你的教务密码，也不会上传成绩单全文、考试座位、身份证件、通讯录或相册。需要经过服务端的内容，仅限设备认证、准入判断和基础运行统计所需的最少信息。</p>
-        <dl class="kv">
-          <dt>本机保存</dt><dd>课表、成绩、考试与学业缓存，应用设置，教务会话 Cookie；令牌等敏感数据使用系统安全存储保存。</dd>
-          <dt>服务端保存</dt><dd>学号、设备公钥、APP 准入名单、运行配置、必要的使用统计，以及匿名设备标识与脱敏后的故障日志，用于设备认证、准入校验、入口下发与故障定位。</dd>
-          <dt>不会上传</dt><dd>教务密码、成绩明细、考试座位、身份证件、通讯录、相册，以及未在你主动导出后发送的完整运行日志。</dd>
-          <dt>日志</dt><dd>运行日志默认只保存在本机，学号等长数字串会脱敏。其中错误与警告级日志会匿名上报用于定位崩溃：不含账号、成绩或页面内容，每台设备每天最多 2 包、每包不超过 20 条。完整日志仍只在你通过「意见反馈」主动导出并发送时离开设备。</dd>
-          <dt>公告</dt><dd>应用会定期拉取管理员下发的一条公告文本，只用于展示通知，不包含任何个人数据。</dd>
-          <dt>情侣课表</dt><dd>配对与同步仅在局域网内完成，不上传服务器；只交换课名、时间、地点与周次，不含学号、姓名、教师与成绩。</dd>
-          <dt>权限用途</dt><dd>通知与闹钟用于课程/考试提醒；网络用于访问教务与通道；相册仅在你选择背景图片时读取选中的图片。</dd>
-        </dl>
-        <div class="callout tip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <div><b>最小化原则</b><br>如果希望进一步减少服务端记录，可以只在校园网内使用，不申请公网通道，并在使用后退出登录、清理本地缓存。</div>
-        </div>
-      </section>
-
-      <section class="doc-section" id="network">
-        <div class="sec-k">04</div>
-        <h2>公网通道</h2>
-        <p>公网通道用于在校外访问校内教务，是一条按学号授权的加密中转链路，登录页的「连接方式」里标注为「仅白名单用户可用」。校外也可以用学校官方的「教务 WEBVPN」，不需要申请白名单。</p>
-        <ol class="steps">
-          <li><b>先判断是否需要</b><span>能连接校园网时优先使用校园网。直连速度更快，也不占用通道资源。</span></li>
-          <li><b>联系管理员开通</b><span>提供学号即可，不需要密码或验证码。管理员可以随时撤销准入或暂停通道服务。</span></li>
-          <li><b>接受速度差异</b><span>通道受中转链路和学校出口影响，首次加载和翻页可能明显慢于校内直连。</span></li>
-        </ol>
-        <p>通道只解决网络可达性，不替代学校统一身份认证。校外登录仍可能需要完成短信、企业微信等多因子验证；验证失败时，请回到校园网完成登录。</p>
-        <div class="callout warn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v10"/><circle cx="12" cy="19" r="1"/></svg>
-          <div><b>不要共享通道</b><br>准入名单按学号绑定。转借账号、代他人登录或高频请求，可能导致设备冲突、会话失效，管理员也有权将相关学号移出名单。</div>
-        </div>
-      </section>
-
-      <section class="doc-section" id="boundaries">
-        <div class="sec-k">05</div>
-        <h2>使用边界</h2>
-        <p>海畔面向个人日常学习使用。以下行为不在允许范围内，管理员有权采取撤销准入、重置设备绑定、限制或停止通道服务等措施：</p>
-        <ol class="steps">
-          <li><b>商业用途</b><span>不得将应用、数据或通道服务用于售卖、代查成绩、付费抢课等商业场景。</span></li>
-          <li><b>高频与批量请求</b><span>不得使用脚本对教务系统或通道发起高频、并发请求。客户端已对多时段查询做限速，绕过限速的请求可能被服务端限流或断开。</span></li>
-          <li><b>绕过安全限制</b><span>不得尝试绕过准入名单、设备绑定、频率限制或其他安全措施。</span></li>
-          <li><b>重新打包分发</b><span>不得重新打包、修改签名、植入广告或二次分发安装包。</span></li>
-          <li><b>违反校规与法律</b><span>不得利用本应用从事违反学校管理规定或所在地区法律法规的行为。</span></li>
-        </ol>
-        <p>因违规使用造成的账号风险、服务中断或其他后果，由使用者自行承担。对学校系统造成影响的，还可能面临学校层面的处理。</p>
-      </section>
-
-      <section class="doc-section" id="download">
-        <div class="sec-k">06</div>
-        <h2>下载与更新</h2>
-        <p>安装包只从官网、GitHub Releases 或 Gitee 镜像获取。下载页固定指向最新正式版本，发版后无需更换链接。</p>
-        <h3>签名与覆盖安装</h3>
-        <p>正式版始终使用同一签名，因此可以直接覆盖安装并保留本地数据。第三方站点重新签名的安装包无法覆盖，即使通过其他方式装上，也可能读取你的登录态与课表数据。</p>
-        <h3>如何确认版本</h3>
-        <p>「我的 → 关于」显示的应用版本与构建版本来自安装包本身。Release 标签包含对应的构建号，两者一致即表示安装的是该版本。客户端只比较版本号与构建号，不校验 APK 内容哈希。</p>
-        <h3>校验安装包</h3>
-        <p>每个 Release 的说明中都会附 APK 的 SHA-256。需要时可以在电脑上核对摘要后再安装。下载或安装失败时，先确认存储空间、未知来源权限，以及系统是否拦截了安装器。</p>
-        <div class="callout tip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <div><b>不要使用来源不明的安装包</b><br>来源不明的 APK 可能被植入额外代码。即使功能看起来正常，也可能在后台读取课表、成绩或登录状态。</div>
-        </div>
-      </section>
-
-      <section class="doc-section" id="disclaimer">
-        <div class="sec-k">07</div>
-        <h2>免责声明</h2>
-        <p>本软件为开源项目，仅供学习研究与个人使用，不得用于商业或非法用途。</p>
-        <p>软件按「现状」提供，不附带任何明示或默示担保，包括但不限于可用性、准确性与特定用途适用性。因使用或无法使用本软件产生的直接或间接损失，开发者不承担责任。</p>
-        <p>学校教务系统、统一身份认证和校园网络的可用性及数据准确性由学校负责。海畔只做客户端展示，不对第三方系统的变更、延迟或中断负责。</p>
-        <p>继续使用即视为你已阅读并接受本页说明。如不同意其中任何一条，请停止使用并卸载应用。</p>
-      </section>
-
-      <section class="doc-section" id="contact">
-        <div class="sec-k">08</div>
-        <h2>反馈与联系</h2>
-        <p>遇到问题时，优先使用应用内的「我的 → 意见反馈」。它会自动附带机型、系统版本与脱敏后的运行日志，并作为附件填入邮件，定位效率更高。</p>
-        <p>也可以直接发送邮件：<a class="inline" href="mailto:xiuhong0327@163.com" data-copy="xiuhong0327@163.com">xiuhong0327@163.com</a>（点击复制）。</p>
-        <dl class="kv">
-          <dt>建议附上</dt><dd>发生时间、所在页面、操作步骤、预期结果与实际结果，以及当时使用的是校园网还是公网通道。</dd>
-          <dt>版本信息</dt><dd>「我的 → 关于」中的应用版本与构建版本，便于对应到具体发布包。</dd>
-          <dt>日志</dt><dd>详细级别与保留天数在「调试」页调整；「调试 → 运行日志」用于查看与导出最近的日志。调试入口默认隐藏，可在「我的 → 关于」连续点击应用版本 5 次开启。发送前请确认内容。</dd>
-          <dt>不要发送</dt><dd>密码、验证码、完整身份证号等敏感信息。日志已做脱敏，但仍建议自行检查。</dd>
-        </dl>
-        <div class="callout tip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-          <div><b>处理节奏</b><br>项目由个人维护，会尽量回复并修复可复现的问题，但无法承诺固定响应时间。涉及教务系统本身的问题，请同时联系学校相关部门。</div>
-        </div>
-      </section>
-    </article>
+<div class="doc-hero">
+  <div class="wrap">
+    <h1>使用须知</h1>
+    <p class="lead">项目说明、数据去向、使用边界与免责说明。安装前请完整阅读。</p>
   </div>
+</div>
 
-  <nav class="page-next" aria-label="继续阅读">
-    <a class="next-card" href="docs.html">
-      <small>BACK</small>
+<div class="wrap doc-shell">
+  <aside class="toc" aria-label="目录">
+    <b>Contents</b>
+    <a href="#unofficial" class="active"><em>01</em>项目说明</a>
+    <a href="#account"><em>02</em>账号与设备</a>
+    <a href="#privacy"><em>03</em>数据与隐私</a>
+    <a href="#tunnel"><em>04</em>公网通道</a>
+    <a href="#limits"><em>05</em>使用边界</a>
+    <a href="#download"><em>06</em>下载与更新</a>
+    <a href="#disclaimer"><em>07</em>免责声明</a>
+    <a href="#contact"><em>08</em>反馈与联系</a>
+  </aside>
+
+  <article class="doc">
+
+    <section class="doc-section" id="unofficial">
+      <h2>项目说明</h2>
+      <p>海畔是个人开发与维护的开源项目，设计与开发均由独立完成。应用名称、图标与界面均为项目自有设计。</p>
+      <p>应用内的数据来自学校系统与电费接口，仅做整理与呈现，不修改原始数据。任何以「海畔官方」名义收费、代登录或索要验证码的行为都与本项目无关。</p>
+      <p>如对本项目的内容或数据使用有异议，可通过页尾邮箱联系，我们会核实并调整。</p>
+    </section>
+
+    <section class="doc-section" id="account">
+      <h2>账号与设备</h2>
+      <p>海畔使用你的校园账号及对应密码登录，凭据仅保存在本机，用于向学校系统发起请求。项目没有账号体系，也没有「海畔账号」。</p>
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+        <div><b>不要共享账号。</b>把账号与密码交给他人、或在多台设备上频繁登录，可能触发学校风控甚至临时封禁。设备绑定正是为了减少这种情况。</div>
+      </div>
+      <p>换机时通常会自动换绑到新设备，旧会话随即失效；若登录提示设备被占用或需要换绑，请等待重置后再试，不要在多台设备间反复登录。遇到验证码、异地登录提醒或账号异常提示，请立即停止使用并登录学校网页端处理。</p>
+      <p>项目只为<strong>你本人</strong>的账号提供支持，不协助查询他人信息，也不提供代登录服务。</p>
+    </section>
+
+    <section class="doc-section" id="privacy">
+      <h2>数据与隐私</h2>
+      <h3>保存在本机的内容</h3>
+      <dl class="kv">
+        <dt>校内数据</dt>
+        <dd>课表、成绩、考试、修读进度与空教室结果缓存在应用私有目录，用于离线查看。卸载应用即清除。</dd>
+        <dt>登录凭据</dt>
+        <dd>校园账号与密码仅保存在本机，不写入日志、不上传。若开启自动登录，凭据同样只在本机使用。</dd>
+        <dt>背景图片</dt>
+        <dd>你导入的背景图保存在应用私有目录，最多 12 张，不会上传到任何服务器。</dd>
+        <dt>运行日志</dt>
+        <dd>用于排查问题，敏感字段会脱敏；可在设置中清理，清理不影响账号与缓存。</dd>
+      </dl>
+      <h3>会离开设备的内容</h3>
+      <p>应用会向学校系统、电费接口与你选择的通道发起请求，内容仅为获取你自己的数据。公网通道只做只读转发，不保存响应内容，也不建立用户画像。</p>
+      <p>应用不含广告 SDK、第三方统计 SDK，不做行为分析，不读取通讯录、短信或无关文件。</p>
+      <h3>情侣课表</h3>
+      <p>配对与课表同步只在同一局域网的两台设备之间完成，不经过海畔服务器。交换的内容仅限课名、时间、地点与周次。解除配对后，本地保存的对方课表会被删除。</p>
+      <h3>权限说明</h3>
+      <dl class="kv">
+        <dt>网络</dt>
+        <dd>访问学校系统、电费接口与更新信息。</dd>
+        <dt>通知</dt>
+        <dd>发送上课、考试与电费提醒；可随时关闭。</dd>
+        <dt>相册 / 文件</dt>
+        <dd>仅在导入背景图时读取你选择的图片，不扫描相册其他内容。</dd>
+        <dt>后台运行</dt>
+        <dd>用于桌面组件与提醒刷新；受系统电池策略影响。</dd>
+      </dl>
+    </section>
+
+    <section class="doc-section" id="tunnel">
+      <h2>公网通道</h2>
+      <p>公网通道是海畔为校外访问提供的<strong>只读转发服务</strong>，按白名单开放，仅转发读取课表、成绩等个人数据的请求。</p>
+      <ul class="ticks">
+        <li>只读：不代为提交选课、评价、缴费等任何表单</li>
+        <li>白名单：未授权请求直接返回 403，应用会停止轮询并提示原因</li>
+        <li>有限速与并发限制，避免对学校系统造成压力</li>
+        <li>不承诺可用性，可能因维护或政策调整随时停止</li>
+      </ul>
+      <p>通道不可用时，请改用校园网直连或学校通道。不要通过反复重试、更换设备等方式绕过限制。</p>
+    </section>
+
+    <section class="doc-section" id="limits">
+      <h2>使用边界</h2>
+      <p>海畔面向个人、日常、低频的使用场景。以下行为不在允许范围内：</p>
+      <ol class="steps">
+        <li><b>批量或自动化访问</b><span>使用脚本、爬虫或多开工具高频请求学校系统，或将应用用于任何形式的自动化操作。</span></li>
+        <li><b>查询他人数据</b><span>使用他人账号登录，或尝试获取非本人授权范围内的信息。</span></li>
+        <li><b>商业使用</b><span>转售、出租、以海畔名义收费，或将应用集成进商业产品。</span></li>
+        <li><b>攻击与绕过</b><span>利用本项目探测、攻击学校系统，或绕过其访问控制与风控。</span></li>
+      </ol>
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>
+        <div><b>看到验证码就停下。</b>验证码、滑块或异地登录提醒通常意味着风控已触发。此时继续请求只会加重限制，请等待一段时间后再用网页端确认账号状态。</div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="download">
+      <h2>下载与更新</h2>
+      <p>唯一可信的下载来源是本官网与 GitHub 仓库的 Releases 页面。</p>
+      <p>官网下载链接固定指向 GitHub 最新 Release，并经 gh-proxy 镜像加速。若镜像不可用，可在 Releases 页手动下载同名安装包。</p>
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+        <div><b>不要使用第三方转载包。</b>非官方来源的安装包可能被重新签名或植入代码。覆盖安装前，可在「关于」中核对版本信息。</div>
+      </div>
+      <p>覆盖安装会保留登录状态与缓存；卸载会清空全部本地数据，包括背景图与情侣配对。</p>
+    </section>
+
+    <section class="doc-section" id="disclaimer">
+      <h2>免责声明</h2>
+      <p>海畔按「现状」提供，开发者不对可用性、准确性或连续性作任何明示或默示的保证。校内数据、学分认定、考试安排与毕业审核，<strong class="critical">一律以学校系统的正式结果为准</strong>。</p>
+      <p>因使用或无法使用本应用造成的任何直接或间接损失（包括但不限于成绩误读、错过考试、账号受限），开发者不承担责任。是否使用本应用，由你自行判断并承担相应风险。</p>
+      <p>本项目可能随时修改、暂停或终止，恕不另行通知。使用须知如有更新，以本页最新内容为准。</p>
+    </section>
+
+    <section class="doc-section" id="contact">
+      <h2>反馈与联系</h2>
+      <p>问题、建议或安全相关报告，都可以发邮件。请尽量附上机型、系统版本、应用版本与复现步骤；涉及界面的问题，截图会很有帮助。</p>
+      <p>轻量的建议也可以在应用内「我的 · 意见反馈」提交，每天可提交若干条，回复会显示在应用里。</p>
+      <p><a class="inline" href="mailto:xiuhong0327@163.com" data-copy="xiuhong0327@163.com" title="点击复制邮箱">xiuhong0327@163.com</a>　<span class="small">点击可复制</span></p>
+      <p>也可以在 GitHub 仓库提交 Issue。个人项目，回复可能不及时，但每封都会看。</p>
+      <p class="small">请勿在邮件或 Issue 中发送校园账号、密码、验证码或完整的成绩单截图；排查所需的最小信息即可。</p>
+    </section>
+
+  </article>
+</div>
+
+<div class="wrap">
+  <nav class="page-next" aria-label="翻页">
+    <a href="docs.html">
+      <small>上一页</small>
       <b>使用文档</b>
-      <span>安装、登录、课表与常见问题</span>
+      <span>安装、登录与每一项设置</span>
     </a>
-    <a class="next-card right" href="index.html">
-      <small>HOME</small>
-      <b>返回官网</b>
-      <span>功能、下载与版本信息</span>
+    <a class="right" href="changelog.html">
+      <small>下一页</small>
+      <b>版本记录</b>
+      <span>v1.0.0 到 v2.0.0 的每一版改动</span>
     </a>
   </nav>
+</div>
+
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>海畔</span>
-    <span><a href="docs.html">使用文档</a> · <a href="notes.html">注意事项</a> · <a href="https://github.com/QingYu327/HaiPan" target="_blank" rel="noopener">GitHub</a></span>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img class="mark-ink" src="assets/mark-ink.png" alt="">
+        <img class="mark-white" src="assets/mark-white.png" alt="">
+        <span>海畔</span>
+      </div>
+      <nav class="foot-links" aria-label="页脚导航">
+        <a href="docs.html">使用文档</a>
+        <a href="notes.html">使用须知</a>
+        <a href="changelog.html">版本记录</a>
+        <a data-repo href="https://github.com/QingYu327/HaiPan" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:xiuhong0327@163.com">邮件</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span class="powered">Powered By XIUHONG</span>
+    </div>
   </div>
-  <p class="powered">Powered By XIUHONG</p>
 </footer>
 
-<script src="assets/pages.js?v=4145"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
