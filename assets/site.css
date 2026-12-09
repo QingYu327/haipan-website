@@ -721,7 +721,8 @@ html:not(.js) .deck-card { scroll-snap-align: center; }
   line-height: 1.7;
   color: var(--text-2);
 }
-.dl-actions { display: flex; flex-direction: row; align-items: center; gap: 10px; flex: none; }
+.dl-actions { display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: 10px; flex: none; }
+.dl-actions .btn { flex: 0 0 auto; }
 .dl-note {
   margin: 0;
   font-size: 12px;
@@ -1317,7 +1318,7 @@ details[open] > .rel-body { animation: rel-unfold 340ms var(--ease) both; }
     gap: 18px;
   }
   .dl-actions { flex-direction: row; width: 100%; }
-  .dl-actions .btn { flex: 1; }
+  .dl-actions .btn { flex: 0 0 auto; }
   .dl-note { text-align: left; }
   .doc { padding: 24px 20px 26px; }
   .doc-hero { padding-top: 104px; }
@@ -1337,6 +1338,8 @@ details[open] > .rel-body { animation: rel-unfold 340ms var(--ease) both; }
 
 @media (max-width: 420px) {
   .hero h1 { font-size: 28px; }
-  .actions .btn { flex: 1; }
+  .actions { gap: 8px; }
+  .actions .btn { flex: 0 0 auto; }
+  .actions .btn-primary { flex: 1 1 auto; }
   .meta { font-size: 12px; }
 }

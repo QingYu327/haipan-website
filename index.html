@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>海畔 · HaiPan</title>
-<meta name="description" content="把课表、成绩、考试、学分进度与宿舍电费集中在一处，同步后离线也能查看；不含广告与第三方统计。">
+<meta name="description" content="海畔是一款校园信息客户端，集中呈现课表、成绩、考试、学分进度与宿舍电费，完成同步后可在本地查看。">
 <meta name="theme-color" content="#efeff2">
 <meta property="og:title" content="海畔 · HaiPan">
-<meta property="og:description" content="课表、成绩、考试与宿舍电费集中在一处，同步后离线也能查看。">
+<meta property="og:description" content="课表、成绩、考试、学分进度与宿舍电费集中呈现，同步后可在本地查看。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -76,9 +76,10 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="tag" data-reveal><i></i>海畔 · HaiPan</span>
-      <h1 data-reveal style="--rd:1">一屏掌握<em>学期安排</em></h1>
+      <h1 data-reveal style="--rd:1">学期信息，<em>一处尽览</em></h1>
       <p class="lede" data-reveal style="--rd:2">
-        把课表、成绩、考试、学分进度与宿舍电费集中在一处，一次同步后即可离线查看。
+        海畔将课表、成绩、考试、学分进度与宿舍电费集中呈现。完成一次同步后，
+        上述内容均可在本地查看，不受网络状况影响。
       </p>
       <div class="actions" data-reveal style="--rd:3">
         <a class="btn btn-primary" data-dl href="https://github.com/QingYu327/HaiPan/releases/latest/download/haipan-app-release.apk">
@@ -101,8 +102,8 @@
 <section class="sec" id="features">
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <h2 class="sec-title">常用功能</h2>
-      <p class="sec-sub">课表、成绩、学分进度与宿舍电费，一次同步后可在本地查看。</p>
+      <h2 class="sec-title">核心功能</h2>
+      <p class="sec-sub">覆盖学期内的主要信息查询场景。数据同步一次，长期可用。</p>
     </div>
 
     <div class="cards">
@@ -111,7 +112,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>
         </div>
         <h3>课表</h3>
-        <p>按周展示课程，支持切换学期与周次。单双周、实践课分别标注，同步后可在离线状态查看。</p>
+        <p>按教学周呈现课程安排，支持切换学期与周次。单双周课程与实践环节分别标注，便于确认每日的上课时间与地点。</p>
       </article>
 
       <article class="card" data-reveal style="--rd:1">
@@ -119,7 +120,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
         </div>
         <h3>成绩与考试</h3>
-        <p>成绩按学期分组，提供绩点与加权平均；单科可查看成绩构成。考试按时间排序，显示剩余天数与考场信息。</p>
+        <p>成绩按学期归档，提供绩点与加权平均，单科可查看成绩构成。考试按时间排序，显示剩余天数与考场信息。</p>
       </article>
 
       <article class="card" data-reveal style="--rd:2">
@@ -127,7 +128,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v8.5l6 3.5"/></svg>
         </div>
         <h3>修读与电费</h3>
-        <p>学分进度按类别统计，展示已修与要求学分；宿舍电费提供余额、日均及近 14 天用电记录。</p>
+        <p>学分进度按课程类别统计，呈现已修与要求学分。宿舍电费提供余额、日均支出与近十四天用电记录。</p>
       </article>
     </div>
   </div>
@@ -138,13 +139,13 @@
   <div class="wrap deck-shell">
 
     <div class="deck-copy" data-reveal>
-      <h2 class="sec-title">界面展示</h2>
-      <p class="sec-sub">成绩、考试、修读与生活四个页面，按顺序呈现。</p>
+      <h2 class="sec-title">界面一览</h2>
+      <p class="sec-sub">以下为成绩、考试、修读与生活四个页面的实际界面。</p>
 
       <div class="deck-cap" id="deckCap" aria-live="polite">
         <span class="deck-cap-idx"><b>01</b> / 04</span>
         <h3>成绩</h3>
-        <p>成绩按学期分组展示，提供绩点与加权平均；单科可查看成绩构成。</p>
+        <p>成绩按学期分组，提供绩点与加权平均；单科可展开查看成绩构成。</p>
       </div>
 
       <div class="deck-bar">
@@ -163,26 +164,26 @@
       </div>
 
       <p class="deck-hint">
-        <span class="h-wheel">在图片上滚动滚轮切换</span>
-        <span class="h-touch">左右滑动图片切换</span>
+        <span class="h-wheel">滚动切换</span>
+        <span class="h-touch">左右滑动切换</span>
       </p>
     </div>
 
     <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="轮播" aria-label="界面截图，共 4 张">
       <button class="deck-card" type="button" data-i="0" aria-label="查看成绩界面"
-        data-title="成绩" data-cap="成绩按学期分组展示，提供绩点与加权平均；单科可查看成绩构成。">
+        data-title="成绩" data-cap="成绩按学期分组，提供绩点与加权平均；单科可展开查看成绩构成。">
         <span class="device"><img src="assets/screens/grades.webp" alt="成绩界面" width="720" height="1607" loading="lazy" decoding="async"></span>
       </button>
       <button class="deck-card" type="button" data-i="1" aria-label="查看考试界面"
-        data-title="考试" data-cap="最近一场单独展示，标明剩余天数与考场座位；未考按时间正序排列，已结束的考试置灰。">
+        data-title="考试" data-cap="最近一场考试单独呈现，标注剩余天数与考场座位；未考科目按时间排列，已结束的考试置灰显示。">
         <span class="device"><img src="assets/screens/exams.webp" alt="考试界面" width="720" height="1607" loading="lazy" decoding="async"></span>
       </button>
       <button class="deck-card" type="button" data-i="2" aria-label="查看修读界面"
-        data-title="修读" data-cap="进度圆环展示已修与要求学分，分别统计通过、未通过、在读与未修课程，学分构成按类别列出。">
+        data-title="修读" data-cap="以进度环呈现已修与要求学分，并按通过、未通过、在读与未修分类统计；学分构成按课程类别列出。">
         <span class="device"><img src="assets/screens/academic.webp" alt="修读界面" width="720" height="1607" loading="lazy" decoding="async"></span>
       </button>
       <button class="deck-card" type="button" data-i="3" aria-label="查看生活界面"
-        data-title="生活" data-cap="展示宿舍电表余额、剩余电量、日均花费与近 14 天用电记录，充值流水可逐条查看。">
+        data-title="生活" data-cap="呈现宿舍电表余额、剩余电量、日均支出与近十四天用电记录，充值明细可逐条查看。">
         <span class="device"><img src="assets/screens/life.webp" alt="生活界面" width="720" height="1607" loading="lazy" decoding="async"></span>
       </button>
     </div>
@@ -198,14 +199,14 @@
       <img class="icon-white" src="assets/icon-256-dark.png" alt="" width="64" height="64" aria-hidden="true">
     </span>
     <div class="dl-body">
-      <h2>下载海畔</h2>
-      <p>覆盖安装会保留登录状态与缓存。</p>
-      <p class="dl-note">课程与成绩数据仅保存在本机；不含广告与第三方统计。</p>
+      <h2>获取海畔</h2>
+      <p>覆盖安装可保留登录状态与本地数据。</p>
+      <p class="dl-note">课程与成绩数据仅保存在本机；应用不含广告与第三方统计。</p>
     </div>
     <div class="dl-actions">
       <a class="btn btn-primary" data-dl href="https://github.com/QingYu327/HaiPan/releases/latest/download/haipan-app-release.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
-        下载 APK
+        Android 安装包
       </a>
       <a class="btn btn-ghost btn-sm" href="changelog.html">查看版本记录</a>
     </div>
