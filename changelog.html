@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>版本记录 · 海畔</title>
-<meta name="description" content="海畔版本记录：v2.0.0 界面重构与生活页，v1.0.4 连接方式可选，v1.0.3 情侣课表与桌面组件，以及 v1.0.2、v1.0.1、v1.0.0 的更新内容。">
+<meta name="description" content="海畔版本记录：v2.1.0 安全加固与登录优化，v2.0.0 界面重构与生活页，v1.0.4 连接方式可选，v1.0.3 情侣课表与桌面组件，以及 v1.0.2、v1.0.1、v1.0.0 的更新内容。">
 <meta name="theme-color" content="#efeff2">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -72,14 +72,15 @@
 <div class="doc-hero">
   <div class="wrap">
     <h1>版本记录</h1>
-    <p class="lead">本页记录海畔各版本的更新内容，最新版本为 v2.0.0。</p>
+    <p class="lead">本页记录海畔各版本的更新内容，最新版本为 v2.1.0。</p>
   </div>
 </div>
 
 <div class="wrap">
 
   <nav class="ver-jump" aria-label="版本跳转">
-    <a class="is-now" href="#v200">v2.0.0</a>
+    <a class="is-now" href="#v210">v2.1.0</a>
+    <a href="#v200">v2.0.0</a>
     <a href="#v104">v1.0.4</a>
     <a href="#v103">v1.0.3</a>
     <a href="#v102">v1.0.2</a>
@@ -89,12 +90,55 @@
 
   <ol class="timeline">
 
-    <!-- ============ v2.0.0 ============ -->
-    <li class="rel now" id="v200">
+    <!-- ============ v2.1.0 ============ -->
+    <li class="rel now" id="v210">
       <details open>
         <summary class="rel-head">
-          <span class="rel-ver">v2.0.0</span>
+          <span class="rel-ver">v2.1.0</span>
           <span class="rel-tag">当前版本</span>
+          <span class="rel-meta"><span>2026-12-09</span></span>
+          <svg class="rel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rel-body">
+          <h3>登录与连接</h3>
+          <ul>
+            <li>新增稳定的云端主线路，登录、公告与反馈更少受线路波动影响；主线路异常时自动切换到备用线路，恢复后自动切回</li>
+            <li>手机从 Wi-Fi 切换到移动数据，或更换 Wi-Fi 后，登录页自动重新检测通道，无需手动切换线路</li>
+            <li>「重新检测」显示检测进度与结果，可直接看到当前通道是否可用及其延迟</li>
+          </ul>
+
+          <h3>学习数据</h3>
+          <ul>
+            <li>通识拓展学分改为按类别分别判断，每一类均达标才算完成，多修某一类不再掩盖其他类别的缺口</li>
+            <li>修读页面补充本学期在读的选修课，进度更完整</li>
+            <li>修复选课名单与选课学分查询偶发失败的问题</li>
+            <li>新增自定义课程时，默认周次改为当前课表所显示的周，无需每次重新选择</li>
+          </ul>
+
+          <h3>使用体验</h3>
+          <ul>
+            <li>导入数据与权限引导改为新版样式，启动时按顺序出现，不再相互重叠</li>
+            <li>深浅模式下的文字与图表对比度进一步统一</li>
+            <li>页面与状态切换的过渡更平顺，减少突跳</li>
+          </ul>
+
+          <h3>安全与隐私</h3>
+          <ul>
+            <li>安装包增加加固处理，降低敏感信息被直接读取的风险</li>
+            <li>登录凭据与设备密钥改为加密保存</li>
+            <li>更新时校验安装包来源，避免被替换或篡改</li>
+          </ul>
+
+          <p class="rel-note">覆盖安装即可保留本地数据。</p>
+        </div>
+      </details>
+    </li>
+
+    <!-- ============ v2.0.0 ============ -->
+    <li class="rel" id="v200">
+      <details>
+        <summary class="rel-head">
+          <span class="rel-ver">v2.0.0</span>
           <span class="rel-meta"><span>2026-12-06</span></span>
           <svg class="rel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
